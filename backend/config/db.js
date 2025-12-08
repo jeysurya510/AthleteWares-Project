@@ -1,13 +1,14 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
-const connectDb = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URL || 'mongodb://localhost:27017/athletewares');
-    console.log('MongoDB Connected Successfully!!!');
-  } catch (err) {
-    console.log('MongoDB Not Connected:', err.message);
-    process.exit(1);
-  }
-};
+const connectDB = async ()=>{
+     try{
+          const conn = await mongoose.connect(process.env.MONGO_URL||'mongodb://127.0.0.1:27017/athleteWears')
+         console.log(`successfully mongoose connect `)
+     }
+     catch(err){
+          console.log('mongoose not connect')
+          process.exit(1);
+     }
+}
 
-module.exports = connectDb;
+export default connectDB;
